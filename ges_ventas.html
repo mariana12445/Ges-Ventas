@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Información para Gestión de Ventas en Línea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            color: #ff6b35;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-size: 1.2em;
+            color: #ff6b35;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .institution {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav button {
+            background: linear-gradient(135deg, #ff6b35 0%, #c44026 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        nav button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        nav button.active {
+            background: linear-gradient(135deg, #c44026 0%, #ff6b35 100%);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #ff6b35;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #c44026;
+        }
+
+        h3 {
+            color: #c44026;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ff6b35 0%, #c44026 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #ff6b3510 0%, #c4402620 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #ff6b35;
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .impact-card h4 {
+            color: #ff6b35;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .priority-high {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .priority-medium {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="../sena/ig/log.jpg" alt="FOXBO S.T Logo" style="max-width: 200px; height: auto;">
+            </div>
+            <h1>Sistema de Información para Gestión de Ventas en Línea</h1>
+            <p class="subtitle">Proyecto Técnico en Programación de Software</p>
+            <p class="author">Presentado por: Mariana Riaño Trujillo</p>
+            <p class="institution">
+                Servicio Nacional de Aprendizaje SENA<br>
+                Centro de Servicios Financieros<br>
+                Ficha 3164808 - Bogotá D.C 2025
+            </p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><button class="nav-btn active" data-section="intro">Introducción</button></li>
+                <li><button class="nav-btn" data-section="objetivos">Objetivos</button></li>
+                <li><button class="nav-btn" data-section="problema">Problema</button></li>
+                <li><button class="nav-btn" data-section="analisis">Análisis</button></li>
+                <li><button class="nav-btn" data-section="modulos">Módulos</button></li>
+                <li><button class="nav-btn" data-section="requisitos">Requisitos</button></li>
+                <li><button class="nav-btn" data-section="impactos">Impactos</button></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="section active" id="intro">
+                <h2>Introducción</h2>
+                <p>Este informe presenta un proyecto ejecutado durante el Programa de capacitación de programación de software del SENA. La iniciativa se desarrolla durante la etapa práctica de formación, empleando herramientas de creación de software para la resolución de problemas reales en el sector productivo.</p>
+                <p>La propuesta busca impulsar el empleo de las Tecnologías de la Información y las Comunicaciones (TIC) en las Pequeñas y Medianas Empresas (PyMEs). El proyecto tiene como objetivo mejorar la gestión y disminuir fallos causados por el tratamiento manual de datos, tales como inconsistencias, desorden y pérdida de información.</p>
+                <p>El resultado final es una aplicación operativa creada en <strong>PHP y MySQL</strong>, la cual integra una interfaz visual amigable, acceso de usuario con distintos perfiles y funciones completas (CRUD).</p>
+            </div>
+
+            <div class="section" id="objetivos">
+                <h2>Objetivos</h2>
+                <h3>Objetivo General</h3>
+                <p>Diseñar e implementar un sistema de información integral que optimice la gestión de ventas en línea, con el fin de garantizar un mayor control en los procesos empresariales, reducir errores humanos en la facturación y en la administración de inventarios, y proporcionar herramientas tecnológicas que contribuyan a la toma de decisiones estratégicas.</p>
+                
+                <h3>Objetivos Específicos</h3>
+                <ul>
+                    <li>Realizar un diagnóstico detallado de los procesos actuales de ventas, facturación e inventario, identificando las falencias y necesidades de mejora.</li>
+                    <li>Diseñar una arquitectura de sistema que permita la integración de módulos como gestión de clientes, productos, usuarios, facturación digital y reportes estadísticos.</li>
+                    <li>Implementar un sistema de facturación electrónica que cumpla con las normativas vigentes y facilite la generación de comprobantes digitales en tiempo real.</li>
+                    <li>Desarrollar reportes automáticos que ofrezcan información relevante sobre ventas, clientes e inventario para apoyar la toma de decisiones estratégicas.</li>
+                    <li>Aplicar entrevistas estructuradas y formularios a los diferentes actores de la empresa con el fin de recolectar información que permita ajustar el sistema a las necesidades reales.</li>
+                    <li>Ejecutar pruebas funcionales y de usabilidad que validen el correcto desempeño del sistema y aseguren una experiencia satisfactoria para los usuarios finales.</li>
+                    <li>Promover la innovación tecnológica en la organización mediante la implementación de herramientas modernas que fomenten la competitividad empresarial.</li>
+                </ul>
+            </div>
+
+            <div class="section" id="problema">
+                <h2>Planteamiento del Problema</h2>
+                <p>El proyecto tiene como objetivo solucionar problemas reales del sector productivo. Busca impulsar el empleo de las TIC en las PyMEs mediante sistemas informáticos que mejoren la gestión y disminuyan fallos por el tratamiento manual de datos, tales como: inconsistencias, desorden y pérdida de la información.</p>
+                
+                <h3>Justificación</h3>
+                <p>La realización de este proyecto productivo es un requisito indispensable para la obtención del título de "Técnico en Programación de Software". El proyecto evidencia la aptitud para generar soluciones tecnológicas factibles y útiles en el ámbito empresarial, buscando dar solución a problemas existentes en el sector empresarial de las PyMEs.</p>
+                
+                <h3>Alcance</h3>
+                <p>El proyecto se desarrollará a través de las cuatro fases del ciclo de vida del software: <strong>Análisis, Desarrollo, Implementación y Verificación</strong>. El producto final será una aplicación operativa creada en PHP y MySQL que incluye:</p>
+                <ul>
+                    <li>Interfaz visual amigable</li>
+                    <li>Login de usuario con al menos dos roles</li>
+                    <li>Matriz CRUD 100% implementada</li>
+                    <li>Módulos de ventas totalmente funcionales</li>
+                </ul>
+            </div>
+
+            <div class="section" id="analisis">
+                <h2>Fase de Análisis</h2>
+                <h3>Métodos de Levantamiento de Información</h3>
+                
+                <div class="module-card">
+                    <h4>1. Formularios</h4>
+                    <p>Fueron aplicados a clientes, empleados y asesores comerciales con el objetivo de conocer sus percepciones, dificultades y expectativas frente al proceso de ventas actual. Esta técnica permitió obtener información cuantitativa y cualitativa que facilita el diseño de un sistema más ajustado a las necesidades reales.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>2. Entrevistas Estructuradas</h4>
+                    <p>Se realizaron entrevistas a los gerentes, subgerentes y responsables de procesos administrativos, con el fin de profundizar en las falencias organizacionales y técnicas. Esta técnica permitió identificar la pérdida de información, errores en la facturación manual y dificultades en la gestión de reportes.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>3. Observación Directa</h4>
+                    <p>Realizada en el punto de venta y en las labores de los asesores comerciales. Permitió detectar fallos reales en el registro manual de la información, errores de digitación y tiempos muertos en procesos administrativos.</p>
+                </div>
+
+                <h3>Hallazgos Principales</h3>
+                <ul>
+                    <li>Proceso de ventas lento, poco confiable y propenso a errores</li>
+                    <li>Uso de talonarios físicos y hojas de cálculo dispersas</li>
+                    <li>Pérdida de información y duplicidad de datos</li>
+                    <li>Dificultades para consolidar reportes financieros</li>
+                    <li>Sin seguimiento efectivo de clientes frecuentes</li>
+                    <li>Control inadecuado del inventario</li>
+                </ul>
+            </div>
+
+            <div class="section" id="modulos">
+                <h2>Módulos a Desarrollar</h2>
+                
+                <div class="module-card">
+                    <h4>1. Gestión de Usuarios y Roles</h4>
+                    <p>Permite el inicio de sesión y administración de privilegios para gerente, subgerente y asesores.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>2. Gestión de Clientes</h4>
+                    <p>Registro, actualización y consulta de la información de clientes.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>3. Gestión de Productos</h4>
+                    <p>Administración de inventario, referencias y precios.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>4. Gestión de Ventas y Facturación</h4>
+                    <p>Registro de pedidos, generación de facturas y control de promociones.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>5. Reportes y Estadísticas</h4>
+                    <p>Generación de informes en tiempo real sobre ventas, clientes e inventario.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>6. Configuración del Sistema</h4>
+                    <p>Ajustes generales de la aplicación (colores, logos, respaldos de información).</p>
+                </div>
+            </div>
+
+            <div class="section" id="requisitos">
+                <h2>Requisitos del Sistema</h2>
+                
+                <h3>Requisitos Funcionales</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Usuario</th>
+                            <th>Prioridad</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>RQF001</td>
+                            <td>Inicio de Sesión</td>
+                            <td>Todos</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Validación de usuario y contraseña</td>
+                        </tr>
+                        <tr>
+                            <td>RQF002</td>
+                            <td>Gestión de Empleados</td>
+                            <td>Gerente/Subgerente</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>CRUD de empleados</td>
+                        </tr>
+                        <tr>
+                            <td>RQF003</td>
+                            <td>Gestión de Clientes</td>
+                            <td>Gerente/Asesor</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Registro y actualización de clientes</td>
+                        </tr>
+                        <tr>
+                            <td>RQF004</td>
+                            <td>Consulta de Clientes</td>
+                            <td>Todos</td>
+                            <td class="priority-medium">Media/Deseado</td>
+                            <td>Búsqueda por nombre, NIT o teléfono</td>
+                        </tr>
+                        <tr>
+                            <td>RQF005</td>
+                            <td>Gestión de Productos</td>
+                            <td>Gerente/Subgerente</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>CRUD de productos con precios</td>
+                        </tr>
+                        <tr>
+                            <td>RQF006</td>
+                            <td>Control de Inventario</td>
+                            <td>Gerente/Subgerente</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Inventario y alertas de bajo stock</td>
+                        </tr>
+                        <tr>
+                            <td>RQF007</td>
+                            <td>Registro de Ventas</td>
+                            <td>Asesor Comercial</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Registro de pedidos en línea</td>
+                        </tr>
+                        <tr>
+                            <td>RQF008</td>
+                            <td>Generación de Factura</td>
+                            <td>Asesor Comercial</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Facturas con impuestos y descuentos</td>
+                        </tr>
+                        <tr>
+                            <td>RQF009</td>
+                            <td>Reportes de Ventas</td>
+                            <td>Gerente/Subgerente</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Reportes en PDF/Excel</td>
+                        </tr>
+                        <tr>
+                            <td>RQF012</td>
+                            <td>Respaldo de Información</td>
+                            <td>Gerente/Subgerente</td>
+                            <td class="priority-high">Alta/Esencial</td>
+                            <td>Copias de seguridad de BD</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Requisitos No Funcionales</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>RQNF001</td>
+                            <td>Hardware</td>
+                            <td>Mínimo 4GB RAM, Windows 10+, navegador actualizado y MySQL</td>
+                        </tr>
+                        <tr>
+                            <td>RQNF002</td>
+                            <td>Conectividad</td>
+                            <td>Red LAN/WiFi estable para acceso al servidor</td>
+                        </tr>
+                        <tr>
+                            <td>RQNF003</td>
+                            <td>Rendimiento</td>
+                            <td>Soportar al menos 20 usuarios concurrentes</td>
+                        </tr>
+                        <tr>
+                            <td>RQNF004</td>
+                            <td>Seguridad</td>
+                            <td>Protocolo HTTPS y encriptación de contraseñas</td>
+                        </tr>
+                        <tr>
+                            <td>RQNF005</td>
+                            <td>Diseño</td>
+                            <td>Colores institucionales (azul y negro), diseño adaptable</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section" id="impactos">
+                <h2>Impactos del Proyecto</h2>
+                
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <h4>💰 Económico</h4>
+                        <p>El sistema reducirá los costos asociados a errores en la facturación, duplicidad de datos o pérdida de documentos físicos. Además, mejorará la productividad de los empleados al automatizar procesos rutinarios y facilitar el acceso a la información en tiempo real.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <h4>💻 Tecnológico</h4>
+                        <p>Se incorporarán herramientas modernas de programación y bases de datos robustas que fortalecerán la transformación digital de la organización. Esto permitirá mayor confiabilidad en la gestión de información, seguridad en el acceso de usuarios y escalabilidad del sistema.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <h4>👥 Social</h4>
+                        <p>El proyecto contribuye al fortalecimiento de la formación académica al aplicar conocimientos adquiridos en un entorno real. Asimismo, genera un impacto positivo en la empresa al mejorar el servicio al cliente, optimizar los tiempos de atención y brindar información clara y precisa.</p>
+                    </div>
+
+                    <div class="impact-card">
+                        <h4>🌱 Ambiental</h4>
+                        <p>La digitalización de los procesos, especialmente la facturación, contribuirá a la reducción del consumo de papel, apoyando las prácticas de sostenibilidad empresarial. De esta manera, se promueve un uso responsable de los recursos naturales y se disminuye la huella ecológica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const sectionId = button.getAttribute('data-section');
+                
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(sectionId).classList.add('active');
+                
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    
+</body>
+</html>
